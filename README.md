@@ -21,7 +21,7 @@ This project implements the **Cox-Ingersoll-Ross (CIR)** short-rate model from s
 
 ```
 .
-├── CIR_Interest_Rate_Modelling.ipynb   ← Main notebook (submit this)
+├── CIR_Interest_Rate_Modelling_Final.ipynb   ← Main notebook (submit this)
 ├── train_data.csv                      ← Training yields 2016–2024 (9 maturities)
 ├── test_data.csv                       ← Test actuals 2024–2026 (6M–2Y targets)
 ├── test_data_3M.csv                    ← 3M yield for test (only allowed input)
@@ -35,7 +35,7 @@ This project implements the **Cox-Ingersoll-Ross (CIR)** short-rate model from s
 ### Google Colab (recommended)
 
 1. Upload all four files to a folder in Google Drive
-2. Open `CIR_Interest_Rate_Modelling.ipynb` in Colab
+2. Open `CIR_Interest_Rate_Modelling_Final.ipynb` in Colab
 3. Update the three file path variables at the top of **Section A** if needed:
    ```python
    TRAIN_PATH   = 'train_data.csv'
@@ -50,7 +50,7 @@ The notebook runs top-to-bottom without errors. Calibration (~30 seconds) is the
 
 ```bash
 pip install numpy pandas scipy matplotlib scikit-learn seaborn
-jupyter notebook CIR_Interest_Rate_Modelling.ipynb
+jupyter notebook CIR_Interest_Rate_Modelling_Final.ipynb
 ```
 
 ---
