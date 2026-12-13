@@ -178,3 +178,7 @@ The underlying market and geography are intentionally undisclosed. The model rel
 ## Contact
 
 Finance Club, IIT Roorkee — reach out via the project portal for any queries.
+
+## License
+
+Released under the [MIT License](LICENSE).
