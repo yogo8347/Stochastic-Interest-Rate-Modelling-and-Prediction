@@ -132,10 +132,10 @@ FINAL PERFORMANCE SUMMARY  (Evaluation metric: Flattened R²)
 =================================================================
 Maturity       Base CIR R²     CIR++ R²    RMSE bps
 -------------------------------------------------------
-  ZC050YR           0.9635       0.9819        8.66
-  ZC075YR           0.8971       0.9372       12.71
-  ZC100YR           0.8117       0.8725       18.02
-  ZC200YR           0.5095       0.4818       44.53
+  ZC050YR           0.9635       0.9819       10.58
+  ZC075YR           0.8971       0.9372       18.07
+  ZC100YR           0.8117       0.8725       23.47
+  ZC200YR           0.5095       0.4818       33.61
 -------------------------------------------------------
   FLATTENED         0.8530       0.8822
 
@@ -144,10 +144,11 @@ Maturity       Base CIR R²     CIR++ R²    RMSE bps
   CIR++    : R² = 0.8822  → ✓ PASSED
 
 Calibrated CIR parameters:
-  κ ≈ 3.8e-07  |  θ ≈ 15437  |  σ ≈ 0.6356
+  κ ≈ 3.8e-07  |  θ ≈ 15670  |  σ ≈ 0.6356
+  Feller condition: 2κθ = 0.0118 ≥ σ² = 0.4040  ✗  (violated)
 ```
 
-**Note on parameters:** The near-zero $\kappa$ and large $\theta$ reflect the strong trend behaviour of rates in 2024–2026 rather than mean reversion. The cross-sectional calibration finds parameters that minimise yield-curve pricing error, not necessarily physically interpretable dynamics — this tension is discussed in Section E.
+**Note on parameters:** The RMSE column is the CIR++ error per maturity (flattened RMSE 23.01 bps; the base CIR flattened RMSE is 25.71 bps). The Feller condition is violated by the calibrated parameters (2κθ = 0.0118 against σ² = 0.404), and κ ≈ 3.8e-07 implies a half-life of rate shocks of roughly 690,000 years, i.e. effectively no mean reversion, so the model behaves as a trend-following curve fit here. The near-zero $\kappa$ and large $\theta$ reflect the strong trend behaviour of rates in 2024–2026 rather than mean reversion. The cross-sectional calibration finds parameters that minimise yield-curve pricing error, not necessarily physically interpretable dynamics — this tension is discussed in Section E.
 
 ---
 
