@@ -179,6 +179,33 @@ The underlying market and geography are intentionally undisclosed. The model rel
 
 Finance Club, IIT Roorkee — reach out via the project portal for any queries.
 
+## Does the model beat simple alternatives? (`cir.py`, `tests/`)
+
+The notebook's method is also available as importable, tested code. `python cir.py` (about 30 s) reproduces the table below and
+`pytest tests` pins it (7 tests, including closed-form checks of the CIR formula and recovery of known parameters). All models are fitted
+on the training dates only and scored on the 495 later test days (2024-04-29 to 2026-04-29), using only the 3M yield as input.
+
+| Model | Flattened R² | RMSE (bps) | Curve-shape R² | Bias (bps) |
+|---|---|---|---|---|
+| **CIR++** | **0.882** | **23.0** | **0.333** | +5.5 |
+| CIR | 0.853 | 25.8 | 0.167 | +15.0 |
+| Flat: every yield equals the 3M yield | 0.802 | 29.9 | -0.123 | +9.9 |
+| Per-maturity linear regression on the 3M yield | 0.789 | 30.8 | -0.193 | +18.9 |
+| 3M yield plus the median training spread | 0.720 | 35.5 | -0.584 | +20.7 |
+
+*Curve-shape R²* scores the part a model must add beyond copying its input: the predicted versus actual (yield minus 3M yield).
+
+How to read this honestly:
+* **CIR++ beats every simple baseline** on future data, and it is the only model with positive skill on curve shape. The model is doing real work.
+* **Flattened R² is flattering.** It is dominated by the level of rates, which the 3M input already supplies: simply copying the 3M yield scores 0.80.
+  The base CIR clears the 0.85 criterion by only 0.003, so that pass is fragile; CIR++ clears it comfortably.
+* **Per maturity, the short end is no better than copying the input** (6M R²: flat 0.987 vs CIR++ 0.982; 9M: 0.938 vs 0.937). CIR++ earns its gain at 1Y and 2Y.
+* **In-sample R² is 0.969 versus 0.853 out of sample, but this is regime change, not memorisation** (the model has three parameters):
+  the training curve slopes upward (2Y minus 3M about +14 bps, 3M yield averaging 1.7%), the test period is inverted (about -17 bps, 3M averaging 3.0%).
+  The CIR++ shift is a constant learned from training, so it cannot adapt to a regime change, which is why a bias remains.
+* The Feller condition is violated and κ is barely identified (about 3.5e-7 to 3.8e-7 depending on the optimiser's starting point, with the same fit), so
+  the parameters should not be read as economic quantities.
+
 ## License
 
 Released under the [MIT License](LICENSE).
